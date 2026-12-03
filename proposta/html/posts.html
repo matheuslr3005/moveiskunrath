@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Posts do feed</title>
+<link rel="stylesheet" href="../src/base.css"><style>/* Estilo das peças do feed (1080×1350) */
+.post {
+  position: relative;
+  width: 1080px;
+  height: 1350px;
+  overflow: hidden;
+  background: var(--grafite);
+  color: var(--texto);
+  font-family: var(--font-text);
+  flex: none;
+}
+.post.story {
+  height: 1920px;
+}
+.post .ruler-y {
+  width: 26px;
+}
+.post .ruler-y.dark {
+  background:
+    repeating-linear-gradient(to bottom, rgb(21 23 26 / 0.7) 0 2px, transparent 2px 60px) left / 26px 100% no-repeat,
+    repeating-linear-gradient(to bottom, rgb(21 23 26 / 0.4) 0 2px, transparent 2px 12px) left / 12px 100% no-repeat;
+  filter: none;
+}
+.ph {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ph.slot {
+  background: radial-gradient(circle at 50% 38%, #2a2e34, #15171a 70%);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font: 500 34px/1.4 var(--font-text);
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgb(21 23 26 / 0.96) 0%, rgb(21 23 26 / 0.8) 24%, rgb(21 23 26 / 0) 56%),
+    linear-gradient(to bottom, rgb(21 23 26 / 0.7) 0%, rgb(21 23 26 / 0) 18%);
+}
+.shade.full {
+  background:
+    linear-gradient(to top, rgb(21 23 26 / 0.97) 0%, rgb(21 23 26 / 0.7) 40%, rgb(21 23 26 / 0.15) 75%),
+    linear-gradient(to bottom, rgb(21 23 26 / 0.7) 0%, rgb(21 23 26 / 0) 18%);
+}
+.ptop {
+  position: absolute;
+  left: 76px;
+  right: 64px;
+  top: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ptop .kicker {
+  font-size: 22px;
+}
+.ptop img {
+  height: 54px;
+}
+.pbottom {
+  position: absolute;
+  left: 76px;
+  right: 76px;
+  bottom: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+.pbottom h2,
+.pmid h2,
+.ptitle {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 104px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.pbottom .cap {
+  font: 400 34px/1.45 var(--font-text);
+  color: var(--texto);
+  opacity: 0.85;
+}
+.tags {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.tags .pill {
+  font-size: 20px;
+  padding: 12px 24px;
+  background: rgb(21 23 26 / 0.45);
+}
+.pmid {
+  position: absolute;
+  left: 76px;
+  right: 120px;
+  top: 190px;
+  bottom: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 36px;
+}
+.pmid p {
+  font: 300 38px/1.5 var(--font-text);
+  color: var(--muted);
+}
+.big {
+  font: 600 220px/0.8 var(--font-display);
+  letter-spacing: -0.06em;
+  color: var(--amarelo);
+}
+.pfoot {
+  position: absolute;
+  left: 76px;
+  right: 76px;
+  bottom: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 500 22px/1 var(--font-text);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pfoot.ink {
+  color: #2b2813;
+}
+.handle {
+  font-weight: 700;
+  color: var(--texto);
+  letter-spacing: 0.08em;
+  text-transform: none;
+  font-size: 26px;
+}
+.handle.ink {
+  color: var(--grafite);
+}
+
+/* dica / carrossel */
+.dica .pmid h2 {
+  font-size: 92px;
+}
+.dica.capa .pbottom {
+  bottom: 110px;
+}
+.dots {
+  position: absolute;
+  left: 76px;
+  bottom: 150px;
+  display: flex;
+  gap: 12px;
+}
+.dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 99px;
+  background: var(--grafite-3);
+}
+.dots i.on {
+  width: 44px;
+  background: var(--amarelo);
+}
+
+/* processo */
+.processo .ptitle {
+  position: absolute;
+  left: 76px;
+  right: 100px;
+  top: 190px;
+  font-size: 88px;
+}
+.processo ol {
+  position: absolute;
+  left: 76px;
+  right: 76px;
+  top: 500px;
+  list-style: none;
+  display: grid;
+  gap: 22px;
+}
+.processo li {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  padding: 26px 32px;
+  background: var(--grafite-2);
+  border: 1px solid var(--grafite-3);
+  border-radius: 22px;
+}
+.processo li b {
+  font: 600 56px/1 var(--font-display);
+  color: var(--amarelo);
+  font-variant-numeric: tabular-nums;
+}
+.processo li h3 {
+  font: 600 38px/1.1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.processo li p {
+  font: 400 27px/1.4 var(--font-text);
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* depoimento */
+.depoimento .aspas {
+  font: 700 300px/0.6 var(--font-display);
+  color: var(--amarelo);
+  height: 130px;
+}
+.depoimento .quote {
+  font: 500 62px/1.22 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--texto);
+}
+.depoimento .autor {
+  font: 600 26px/1 var(--font-text);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amarelo);
+}
+.stamp {
+  position: absolute;
+  right: 64px;
+  top: 150px;
+  padding: 8px 16px;
+  border: 1.5px dashed rgb(241 237 228 / 0.55);
+  border-radius: 8px;
+  font: 500 17px/1.2 var(--font-text);
+  color: var(--texto);
+  opacity: 0.85;
+  max-width: 330px;
+}
+.chamada .stamp {
+  border-color: #15171a;
+  color: #15171a;
+}
+
+/* chamada */
+.chamada {
+  background: var(--amarelo);
+  color: var(--grafite);
+}
+.chamada .kicker {
+  color: var(--grafite);
+}
+.chamada .pmid h2 {
+  font-size: 120px;
+}
+.chamada .pmid p {
+  color: #2b2813;
+  font-weight: 400;
+}
+.chamada .cta {
+  position: absolute;
+  left: 76px;
+  bottom: 170px;
+}
+.chamada.frase .pmid {
+  justify-content: center;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 40px;
+  border-radius: 99px;
+  background: var(--grafite);
+  color: var(--amarelo);
+  font: 700 32px/1 var(--font-text);
+}
+.cta b {
+  font-size: 40px;
+}
+
+/* stories */
+.stop {
+  position: absolute;
+  left: 76px;
+  top: 250px;
+}
+.smid {
+  position: absolute;
+  left: 76px;
+  right: 76px;
+  bottom: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  align-items: flex-start;
+}
+.smid h2 {
+  font: 600 124px/0.98 var(--font-display);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.smid p {
+  font: 300 40px/1.45 var(--font-text);
+  color: var(--texto);
+  opacity: 0.85;
+}
+.enquete .opts {
+  display: grid;
+  gap: 22px;
+  width: 100%;
+  margin-top: 18px;
+}
+.enquete .opts span {
+  padding: 34px;
+  border-radius: 99px;
+  border: 2px solid var(--amarelo);
+  color: var(--amarelo);
+  font: 600 42px/1 var(--font-display);
+  text-align: center;
+}
+.enquete {
+  background: radial-gradient(circle at 50% 35%, #25292f, #15171a 70%);
+}
+
+/* destaques */
+.destaque {
+  height: 1920px;
+  background: radial-gradient(circle at 50% 50%, #23272d, #15171a 70%);
+}
+.destaque .ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 640px;
+  height: 640px;
+  margin: -320px 0 0 -320px;
+  border-radius: 50%;
+  border: 6px solid var(--amarelo);
+  display: grid;
+  place-items: center;
+}
+</style></head>
+<body><div style="display:flex;flex-direction:column;gap:40px;padding:40px;align-items:flex-start">
+<div class="post projeto">
+  <div class="ph"><img src="../renders/cozinha-nogueira-p.png" alt="" style="transform:scale(1.55);object-position:50% 64%"></div>
+  <div class="shade"></div>
+  <div class="ruler-y"></div>
+  <div class="ptop"><span class="kicker">Projeto · Cozinha</span><img src="../identidade/logos/kunrath-simbolo-negativa.svg" alt=""></div>
+  <div class="pbottom">
+    <h2>Ilha em nogueira com LED sob o armário.</h2>
+    <div class="tags"><span class="pill">Nogueira</span><span class="pill">Ilha</span><span class="pill">LED</span></div>
+  </div>
+</div>
+
+<div class="post dica">
+  <div class="ruler-y"></div>
+  <div class="seam" style="right:96px;top:140px;height:1070px;opacity:.55"></div>
+  <div class="ptop"><span class="kicker">Dica de marceneiro</span><img src="../identidade/logos/kunrath-simbolo-negativa.svg" alt=""></div>
+  <div class="pmid">
+    <span class="big">01</span>
+    <h2>Meça duas vezes. Projete uma.</h2>
+    <p>Medidas de parede, janela e ponto de água mudam o projeto inteiro. Mande fotos e a gente confere no local.</p>
+  </div>
+  <div class="pfoot"><span class="handle ">@moveiskunrath</span><span>Salve para consultar depois</span></div>
+</div>
+
+<div class="post chamada">
+  <div class="ruler-y dark"></div>
+  <div class="ptop"><span class="kicker">Orçamento</span><img src="../identidade/logos/kunrath-simbolo-mono-preto.svg" alt=""></div>
+  <div class="pmid">
+    <h2>Monte o seu em 3D.</h2>
+    <p>Escolha o ambiente, o acabamento e o puxador. O projeto vai direto para o nosso WhatsApp.</p>
+  </div>
+  <div class="cta"><span>Montar agora</span><b>→</b></div>
+  <div class="pfoot ink"><span class="handle ink">@moveiskunrath</span><img src="../identidade/logos/kunrath-horizontal-positiva.svg" alt="" style="height:34px"></div>
+</div>
+
+<div class="post projeto">
+  <div class="ph"><img src="../renders/guarda-roupa-aberto-p.png" alt="" style="transform:scale(1.45);object-position:50% 60%"></div>
+  <div class="shade"></div>
+  <div class="ruler-y"></div>
+  <div class="ptop"><span class="kicker">Projeto · Dormitório</span><img src="../identidade/logos/kunrath-simbolo-negativa.svg" alt=""></div>
+  <div class="pbottom">
+    <h2>Guarda-roupa com nichos e portas de giro.</h2>
+    <div class="tags"><span class="pill">Carvalho</span><span class="pill">Portas de giro</span><span class="pill">LED no rodapé</span></div>
+  </div>
+</div>
+
+<div class="post dica capa">
+  <div class="ruler-y"></div>
+  <div class="ph"><img src="../renders/cozinha-nogueira-p.png" alt="" style="transform:scale(1.7);object-position:50% 62%"></div>
+  <div class="shade full"></div>
+  <div class="ptop"><span class="kicker">Guia rápido · cozinha</span><img src="../identidade/logos/kunrath-simbolo-negativa.svg" alt=""></div>
+  <div class="pbottom">
+    <h2 style="font-size:116px">5 perguntas antes de fechar a sua cozinha.</h2>
+    <p class="cap">Deslize →</p>
+  </div>
+</div>
+
+<div class="post projeto">
+  <div class="ph"><img src="../renders/painel-ligado-p.png" alt="" style="transform:scale(1.5);object-position:50% 56%"></div>
+  <div class="shade"></div>
+  <div class="ruler-y"></div>
+  <div class="ptop"><span class="kicker">Projeto · Painel</span><img src="../identidade/logos/kunrath-simbolo-negativa.svg" alt=""></div>
+  <div class="pbottom">
+    <h2>Painel ripado com a luz acesa.</h2>
+    <div class="tags"><span class="pill">Carvalho</span><span class="pill">Ripado</span><span class="pill">LED</span></div>
+  </div>
+</div>
+
+<div class="post depoimento">
+  <div class="ruler-y"></div>
+  <div class="ptop"><span class="kicker">Cliente Kunrath</span><img src="../identidade/logos/kunrath-simbolo-negativa.svg" alt=""></div>
+  <div class="pmid">
+    <span class="aspas">“</span>
+    <p class="quote">Escreva aqui o depoimento real do cliente, com poucas linhas.</p>
+    <p class="autor">Nome do cliente · bairro</p>
+  </div>
+  <div class="stamp">Modelo de layout · trocar pelo depoimento real</div>
+  <div class="pfoot"><span class="handle ">@moveiskunrath</span><span>Projeto entregue</span></div>
+</div>
+
+<div class="post projeto">
+  <div class="ph"><img src="../renders/banheiro-grafite-p.png" alt="" style="transform:scale(1.15);object-position:50% 58%"></div>
+  <div class="shade"></div>
+  <div class="ruler-y"></div>
+  <div class="ptop"><span class="kicker">Projeto · Banheiro</span><img src="../identidade/logos/kunrath-simbolo-negativa.svg" alt=""></div>
+  <div class="pbottom">
+    <h2>Bancada flutuante e espelhos redondos.</h2>
+    <div class="tags"><span class="pill">Grafite</span><span class="pill">Espelho com LED</span></div>
+  </div>
+</div>
+
+<div class="post processo">
+  <div class="ruler-y"></div>
+  <div class="ptop"><span class="kicker">Do projeto à instalação</span><img src="../identidade/logos/kunrath-simbolo-negativa.svg" alt=""></div>
+  <h2 class="ptitle">Do papel à sua casa, em quatro passos.</h2>
+  <ol><li><b>01</b><div><h3>Conversa</h3><p>Entendemos a rotina e o que você precisa.</p></div></li><li><b>02</b><div><h3>Projeto 3D</h3><p>Você vê o móvel pronto antes de fabricar.</p></div></li><li><b>03</b><div><h3>Fabricação</h3><p>Cortes e acabamentos na nossa produção.</p></div></li><li><b>04</b><div><h3>Instalação</h3><p>Entrega e montagem com o projeto na mão.</p></div></li></ol>
+  <div class="pfoot"><span class="handle ">@moveiskunrath</span><span>Fale com a gente no WhatsApp</span></div>
+</div>
+
+<div class="post projeto">
+  <div class="ph"><img src="../renders/cozinha-branco-p.png" alt="" style="transform:scale(1.6);object-position:50% 62%"></div>
+  <div class="shade"></div>
+  <div class="ruler-y"></div>
+  <div class="ptop"><span class="kicker">Projeto · Cozinha</span><img src="../identidade/logos/kunrath-simbolo-negativa.svg" alt=""></div>
+  <div class="pbottom">
+    <h2>Branca, leve e com ilha para a família.</h2>
+    <div class="tags"><span class="pill">Branco</span><span class="pill">Ilha</span><span class="pill">LED</span></div>
+  </div>
+</div>
+
+<div class="post bastidor">
+  <div class="ph slot"><span>Foto real da oficina<br>ou da equipe</span></div>
+  <div class="shade"></div>
+  <div class="ruler-y"></div>
+  <div class="ptop"><span class="kicker">Por trás do móvel</span><img src="../identidade/logos/kunrath-simbolo-negativa.svg" alt=""></div>
+  <div class="pbottom">
+    <h2>A peça nasce aqui.</h2>
+    <p class="cap">Corte, acabamento e conferência de cada porta antes de sair da produção.</p>
+  </div>
+  <div class="stamp">Modelo de layout · trocar pela foto real</div>
+</div>
+
+<div class="post chamada frase">
+  <div class="ruler-y dark"></div>
+  <div class="ptop"><span class="kicker">Móveis Kunrath</span><img src="../identidade/logos/kunrath-simbolo-mono-preto.svg" alt=""></div>
+  <div class="pmid"><h2 style="font-size:116px">Não é sobre fazer projetos. É sobre realizar sonhos.</h2></div>
+  <div class="pfoot ink"><span class="handle ink">@moveiskunrath</span><img src="../identidade/logos/kunrath-horizontal-positiva.svg" alt="" style="height:34px"></div>
+</div></div></body></html>
