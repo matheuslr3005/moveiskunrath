@@ -30,7 +30,7 @@ const CameraRig = ({ kind }: { kind: FurnitureKind }) => {
   useEffect(() => {
     // em telas largas o painel cobre a esquerda: empurra a cena para a direita
     if (!(camera instanceof THREE.PerspectiveCamera)) return;
-    if (size.width >= 1024) camera.setViewOffset(size.width, size.height, -size.width * 0.13, 0, size.width, size.height);
+    if (size.width >= 1024 && import.meta.env.VITE_CAPTURE !== "1") camera.setViewOffset(size.width, size.height, -size.width * 0.13, 0, size.width, size.height);
     else camera.clearViewOffset();
     return () => camera.clearViewOffset();
   }, [camera, size.width, size.height]);
@@ -47,6 +47,19 @@ const CameraRig = ({ kind }: { kind: FurnitureKind }) => {
     const preset = presets[kind];
     goalTarget.set(...preset.target);
     goalPosition.set(...preset.position).sub(goalTarget).multiplyScalar(fit).add(goalTarget);
+    // renders da proposta (VITE_CAPTURE=1): ?cam=azimute,elevação,distância[,alvoX,alvoY,alvoZ] (graus e metros)
+    const cam = import.meta.env.VITE_CAPTURE === "1" ? new URLSearchParams(window.location.search).get("cam") : null;
+    if (cam) {
+      const [az = 0, el = 8, dist = 6, tx, ty, tz] = cam.split(",").map(Number);
+      if (tx !== undefined && ty !== undefined && tz !== undefined) goalTarget.set(tx, ty, tz);
+      const a = THREE.MathUtils.degToRad(az);
+      const e = THREE.MathUtils.degToRad(el);
+      goalPosition.set(
+        goalTarget.x + dist * Math.cos(e) * Math.sin(a),
+        goalTarget.y + dist * Math.sin(e),
+        goalTarget.z + dist * Math.cos(e) * Math.cos(a),
+      );
+    }
     moving.current = true;
   }, [kind, fit, goalPosition, goalTarget]);
 

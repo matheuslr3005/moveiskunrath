@@ -36,6 +36,9 @@ class SceneBoundary extends Component<BoundaryProps, { failed: boolean }> {
 }
 
 /** Degraus de qualidade: o PerformanceMonitor desce um degrau quando o FPS cai. */
+/** VITE_CAPTURE=1 gera renders estáticos (proposta/): qualidade máxima fixa, sem adaptação. */
+const capture = import.meta.env.VITE_CAPTURE === "1";
+
 const tiers = [
   { dprMax: 1, bloom: false },
   { dprMax: 1.25, bloom: true },
@@ -61,7 +64,7 @@ export const SceneCanvas = ({ children, camera, fallback, label, className, alwa
   const webgl = useMemo(supportsWebGL, []);
   const coarse = useMemo(() => window.matchMedia("(pointer: coarse)").matches, []);
   const [mounted, setMounted] = useState(false);
-  const [tier, setTier] = useState(coarse ? 1 : 2);
+  const [tier, setTier] = useState(capture || !coarse ? 2 : 1);
   const [failed, setFailed] = useState(false);
 
   // Monta o 3D um pouco antes de aparecer: os shaders compilam fora da tela, sem travar a rolagem.
@@ -81,17 +84,19 @@ export const SceneCanvas = ({ children, camera, fallback, label, className, alwa
         <SceneBoundary fallback={fallback} onFail={() => setFailed(true)}>
           <Canvas
             shadows
-            dpr={[1, quality.dprMax]}
-            frameloop={alwaysOn || visible ? "always" : "demand"}
+            dpr={capture ? 1 : [1, quality.dprMax]}
+            frameloop={capture || alwaysOn || visible ? "always" : "demand"}
             camera={{ position: camera.position, fov: camera.fov, near: 0.1, far: 60 }}
             gl={{ antialias: false, powerPreference: "high-performance", toneMapping: THREE.NoToneMapping }}
           >
-            <PerformanceMonitor
-              flipflops={2}
-              onDecline={() => setTier((current) => Math.max(0, current - 1))}
-              onIncline={() => setTier((current) => Math.min(coarse ? 1 : 2, current + 1))}
-              onFallback={() => setTier(0)}
-            />
+            {!capture && (
+              <PerformanceMonitor
+                flipflops={2}
+                onDecline={() => setTier((current) => Math.max(0, current - 1))}
+                onIncline={() => setTier((current) => Math.min(coarse ? 1 : 2, current + 1))}
+                onFallback={() => setTier(0)}
+              />
+            )}
             {children}
             <Effects bloom={quality.bloom} />
           </Canvas>
