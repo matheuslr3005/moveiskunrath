@@ -6,9 +6,9 @@ Pacote para apresentar aos donos da Kunrath por que investir em marketing digita
 
 | Arquivo / pasta | O que é |
 |---|---|
-| `Proposta-Kunrath-Apresentacao.pdf` | Apresentação de 15 slides (14 + anexo de método e fontes): onde estão hoje, mercado em 20 km, números lado a lado, brecha, plano de 90 dias, 3 pacotes e próximo passo |
-| `Proposta-Kunrath-Brand-Book.pdf` | Brand book de 16 páginas: conceito “A luz na fresta”, 3 direções exploradas, logo e versões, área de proteção, usos proibidos, paleta (HEX/RGB/CMYK), tipografia com licença, elementos, foto, voz, aplicações |
-| `Proposta-Kunrath-Guia-do-Feed.pdf` | Guia de 10 páginas: pilares, 6 modelos, grid de 12 posts, carrossel, stories e destaques, calendário de 30 dias, legendas, métricas |
+| `Proposta-Kunrath-Apresentacao.pdf` | Apresentação de 9 slides: onde estão hoje, números lado a lado, brecha e conta, identidade e feed, protótipo e plano de 90 dias, 3 pacotes, próximo passo e anexo de fontes |
+| `Proposta-Kunrath-Brand-Book.pdf` | Brand book de 7 páginas: conceito “Sob medida, com luz quente” e 3 direções, versões do logo, uso correto e proibido, paleta (HEX/RGB/CMYK) e tipografia com licença, elementos/foto/voz, aplicações |
+| `Proposta-Kunrath-Guia-do-Feed.pdf` | Guia de 5 páginas: pilares e 6 modelos, perfil com 12 posts, carrossel, stories e destaques, calendário de 30 dias com métricas, legendas e o que precisamos do cliente |
 | `identidade/logos/*.svg` | 13 versões do logo (principal, horizontal, vertical, símbolo, negativa, positiva, mono, avatar) |
 | `identidade/png/` | As mesmas versões em PNG transparente (256, 512, 1024, 2048 px) |
 | `identidade/qr-site.svg` | QR do protótipo do site novo |

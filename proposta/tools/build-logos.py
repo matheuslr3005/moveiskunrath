@@ -13,10 +13,9 @@ CAP = FONT["OS/2"].sCapHeight
 
 AMBER, GRAPHITE, WHITE = "#F7CD48", "#15171A", "#FFFFFF"
 
-# Símbolo: "M" feito de duas portas; a fresta de luz corta o V e desce até a base.
+# Símbolo: o "M" da marca, liso, sem detalhes internos.
 SYMBOL_W, SYMBOL_H = 96, 100
 M_PATH = "M0 0H24L48 44L72 0H96V100H74V34L53 72H43L22 34V100H0Z"
-SLIT_X, SLIT_W, SLIT_TOP, SLIT_CUT_BOTTOM = 45.6, 4.8, 44, 72
 
 
 def text(msg, cap, x, baseline, fill, tracking=0.0, anchor="start"):
@@ -37,13 +36,9 @@ def text(msg, cap, x, baseline, fill, tracking=0.0, anchor="start"):
     return f'<path fill="{fill}" d="{" ".join(parts)}"/>', total
 
 
-def symbol(x, y, scale, body, slit):
-    """slit=None: fresta vazada (monocromático); caso contrário, fresta acesa nessa cor."""
-    cut = f"M{SLIT_X} {SLIT_TOP}h{SLIT_W}v{SLIT_CUT_BOTTOM - SLIT_TOP}h-{SLIT_W}Z"
-    out = f'<g transform="translate({x} {y}) scale({scale})"><path fill="{body}" fill-rule="evenodd" d="{M_PATH} {cut}"/>'
-    if slit:
-        out += f'<rect fill="{slit}" x="{SLIT_X}" y="{SLIT_TOP}" width="{SLIT_W}" height="{SYMBOL_H - SLIT_TOP}"/>'
-    return out + "</g>"
+def symbol(x, y, scale, body, slit=None):
+    """O "M" liso. O parâmetro `slit` é ignorado (mantido para não mudar as chamadas)."""
+    return f'<g transform="translate({x} {y}) scale({scale})"><path fill="{body}" d="{M_PATH}"/></g>'
 
 
 def svg(w, h, inner, bg=None, pad=0):
